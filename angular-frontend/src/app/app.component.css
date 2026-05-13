@@ -1,0 +1,444 @@
+/* Ultra-Tunisian Layout Specifics */
+
+/* Top Bar */
+.tunisian-top-bar {
+  background-color: var(--color-medina-red);
+  color: white;
+  padding: 8px 0;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+.top-bar-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.arabic {
+  font-family: var(--font-arabic);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.khomsa {
+  font-size: 1.2rem;
+}
+
+.sep {
+  opacity: 0.5;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--color-surface);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.arabic-logo {
+  font-family: var(--font-arabic);
+  font-size: 2.8rem;
+  color: var(--color-sidi-blue);
+  line-height: 1;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.logo .brand-name {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.logo .dot {
+  color: var(--color-carthage-gold);
+}
+
+.logo .subtitle {
+  font-size: 0.8rem;
+  color: var(--color-carthage-gold);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  padding-bottom: 8px;
+  border-bottom: 2px solid transparent;
+}
+
+.nav-links a:hover, .nav-links a.active {
+  color: var(--color-sidi-blue);
+  border-bottom: 2px solid var(--color-carthage-gold);
+}
+
+.cart-btn {
+  background: white;
+  border: 2px solid var(--color-sidi-blue);
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--color-sidi-blue);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.cart-btn:hover {
+  background: var(--color-sidi-blue);
+  color: white;
+}
+
+.cart-badge {
+  background-color: var(--color-medina-red);
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  margin-left: 10px;
+  font-weight: 700;
+  box-shadow: 0 0 10px rgba(163, 42, 41, 0.5);
+}
+
+/* Zellige Geometric Line */
+.zellige-line {
+  height: 8px;
+  width: 100%;
+  background-color: var(--color-sidi-blue);
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 15px, rgba(255,255,255,0.3) 15px, rgba(255,255,255,0.3) 30px);
+}
+
+/* Hero Section */
+.hero-section {
+  background: url('https://images.unsplash.com/photo-1549646849-0fa4b11f71df?auto=format&fit=crop&w=1600&q=80') center/cover;
+  height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.arch-frame {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 60px 40px;
+  max-width: 800px;
+  text-align: center;
+  /* Classic Sidi Bou Said Keyhole Arch Shape */
+  border-radius: 300px 300px 10px 10px;
+  border: 5px solid var(--color-sidi-blue);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  position: relative;
+}
+
+.arch-frame::after {
+  content: '';
+  position: absolute;
+  top: 10px; left: 10px; right: 10px; bottom: 10px;
+  border: 1px dashed var(--color-carthage-gold);
+  border-radius: 290px 290px 8px 8px;
+  pointer-events: none;
+}
+
+.tunisia-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-medina-red);
+  color: white;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-size: 0.85rem;
+}
+
+.arabic-title {
+  font-family: var(--font-arabic);
+  font-size: 3.5rem;
+  color: var(--color-carthage-gold);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.hero-content h1 {
+  color: var(--color-sidi-blue);
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.hero-content p {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 40px;
+}
+
+.btn-primary {
+  background-color: var(--color-carthage-gold);
+  color: #fff;
+  border: none;
+  padding: 18px 45px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-medina-red);
+  box-shadow: 0 6px 20px rgba(163, 42, 41, 0.4);
+}
+
+/* Zellige Geometric Tiles in Section Header */
+.zellige-divider {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tile {
+  width: 24px;
+  height: 24px;
+  transform: rotate(45deg);
+}
+
+.tile-blue { background-color: var(--color-sidi-blue); }
+.tile-gold { background-color: var(--color-carthage-gold); width: 30px; height: 30px; margin-top: -3px; }
+
+.section-title {
+  font-size: 3.5rem;
+  color: var(--color-sidi-blue);
+  margin-bottom: 15px;
+}
+
+/* Architecturally Shaped Product Cards */
+.products-section {
+  max-width: 1300px;
+  margin: 100px auto;
+  padding: 0 20px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 50px;
+  margin-top: 60px;
+}
+
+.product-card-arch {
+  background: var(--color-surface);
+  border-radius: var(--radius-arch);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: visible; /* To allow badges to spill out slightly */
+}
+
+.product-card-arch:hover {
+  transform: translateY(-15px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-carthage-gold);
+}
+
+.product-image-arch {
+  position: relative;
+  height: 380px;
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  border: 4px solid white;
+}
+
+.product-image-arch img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.product-card-arch:hover .product-image-arch img {
+  transform: scale(1.1);
+}
+
+/* Category Badge (Top Center like a crown) */
+.category-badge {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  color: var(--color-carthage-gold);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  padding: 8px 20px;
+  border-radius: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border: 1px solid var(--color-carthage-gold);
+  z-index: 10;
+}
+
+/* Origin Badge (Bottom right) */
+.origin-badge {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: var(--color-sidi-blue);
+  color: white;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.product-info {
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-grow: 1;
+}
+
+/* Small Arabesque Decoration */
+.arabesque-decoration {
+  width: 40px;
+  height: 4px;
+  background-color: var(--color-carthage-gold);
+  margin-bottom: 20px;
+  border-radius: 2px;
+}
+
+.product-info h3 {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--color-text-main);
+  margin-bottom: 20px;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 30px;
+  flex-grow: 1;
+  padding: 0 10px;
+}
+
+.price {
+  font-family: var(--font-body);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-medina-red);
+}
+
+.price small {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.rating {
+  font-size: 1rem;
+  color: var(--color-carthage-gold);
+  font-weight: 600;
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  color: var(--color-sidi-blue);
+  border: 2px solid var(--color-sidi-blue);
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--color-sidi-blue);
+  color: white;
+  box-shadow: 0 4px 12px rgba(10, 90, 151, 0.3);
+}
+
+/* Footer */
+.footer {
+  margin-top: 100px;
+}
+
+.footer-content {
+  background-color: var(--color-sidi-blue);
+  text-align: center;
+  padding: 80px 20px;
+  color: white;
+}

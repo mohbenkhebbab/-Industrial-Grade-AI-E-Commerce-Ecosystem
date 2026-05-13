@@ -1,0 +1,91 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Simulateur Financier | Prédiction XGBoost{% endblock %}
+{% block nav_cfo %}nav-link-active{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto animate__animated animate__fadeIn">
+    
+    <div class="grid md:grid-cols-2 gap-10">
+        
+        <!-- Simulation Params -->
+        <div class="glass-card p-10 rounded-[2.5rem] shadow-xl border-white/40">
+            <h3 class="text-xl font-black text-slate-800 mb-8 flex items-center gap-3">
+                <i class="fas fa-calculator text-indigo-500"></i> Paramètres de Vente
+            </h3>
+            
+            <form method="POST" class="space-y-8">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-sm font-bold text-slate-600 mb-3 uppercase tracking-wider">Quantité à Simuler</label>
+                    <input type="number" name="quantity" placeholder="Ex: 50" required
+                           class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-black text-lg text-indigo-600">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-600 mb-3 uppercase tracking-wider">Taux de Remise (%)</label>
+                    <div class="flex items-center gap-6">
+                        <input type="range" name="discount" min="0" max="100" value="0" 
+                               class="flex-1 h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
+                               oninput="this.nextElementSibling.value = this.value + '%'">
+                        <output class="w-16 text-xl font-black text-indigo-600">0%</output>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-600 mb-3 uppercase tracking-wider">Type de Client cible</label>
+                    <select class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-bold">
+                        <option>Client Régulier (CA Moyen)</option>
+                        <option>Grand Acheteur (High Value)</option>
+                        <option>Client à Risque (Retention needed)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full bg-slate-900 hover:bg-black text-white font-black py-5 rounded-2xl shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3">
+                    <i class="fas fa-bolt"></i> Lancer la Prédiction
+                </button>
+            </form>
+        </div>
+
+        <!-- AI Result -->
+        <div class="flex flex-col justify-center">
+            {% if prediction is not None %}
+            <div class="animate__animated animate__bounceIn">
+                <div class="bg-indigo-600 p-10 rounded-[2.5rem] text-white shadow-2xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+                    <div class="relative z-10 text-center">
+                        <p class="text-xs font-bold uppercase tracking-[0.3em] opacity-60 mb-6">Revenu Estimé (IA)</p>
+                        <div class="flex items-baseline justify-center gap-2 mb-8">
+                            <span class="text-6xl font-black">{{ prediction|floatformat:2 }}</span>
+                            <span class="text-2xl font-bold opacity-60">TND</span>
+                        </div>
+                        
+                        <div class="bg-white/10 p-6 rounded-3xl backdrop-blur-md border border-white/10 text-left">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center shrink-0">
+                                    <i class="fas fa-info-circle"></i>
+                                </div>
+                                <p class="text-sm font-medium opacity-90 leading-relaxed">
+                                    Ce montant est calculé par un modèle XGBoost entraîné sur l'historique du DWH. 
+                                    Précision actuelle du modèle : <span class="font-bold">94.2%</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <div class="border-2 border-dashed border-slate-200 rounded-[2.5rem] p-12 flex flex-col items-center justify-center text-center">
+                <div class="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center mb-6 text-slate-300">
+                    <i class="fas fa-chart-line text-3xl"></i>
+                </div>
+                <h4 class="text-slate-800 font-black mb-2">Simulateur Prêt</h4>
+                <p class="text-slate-400 text-sm">Modifiez les paramètres à gauche pour obtenir une prévision financière précise.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'executive_hub/base.html' %}
+{% block nav_cio %}active{% endblock %}
+{% block header_title %}Monitoring des Flux & Pipelines{% endblock %}
+{% block content %}
+<div class="row g-4">
+    {% for pipe in pipelines %}
+    <div class="col-md-4">
+        <div class="card p-4 h-100 shadow-sm border-0" style="border-left: 5px solid {% if pipe.status == 'Online' %}#28a745{% else %}#ffc107{% endif %} !important;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h6 class="fw-bold mb-0">{{ pipe.name }}</h6>
+                <span class="badge {% if pipe.status == 'Online' %}bg-success{% else %}bg-warning{% endif %} rounded-pill">
+                    {{ pipe.status }}
+                </span>
+            </div>
+            <div class="display-6 fw-bold mb-2">{{ pipe.uptime }}</div>
+            <div class="text-muted small">Uptime Mensuel</div>
+            <hr>
+            <div class="d-flex justify-content-between small">
+                <span>Dernière exécution:</span>
+                <span class="fw-bold">{{ pipe.last_run }}</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card mt-4 p-4">
+    <h5 class="fw-bold mb-4"><i class="fas fa-network-wired me-2"></i> Vue Topologique du Flux de Données</h5>
+    <div class="p-5 text-center bg-light rounded-3" style="border: 2px dashed #ddd;">
+        <p class="text-muted"><i class="fas fa-database fa-3x mb-3 d-block"></i> [Schéma d'interopérabilité SSMS ↔ Django ↔ FastAPI]</p>
+        <div class="d-flex justify-content-center align-items-center gap-4 mt-4">
+            <span class="badge bg-primary p-2">SSMS (Source)</span>
+            <i class="fas fa-arrow-right text-muted"></i>
+            <span class="badge bg-info p-2">Django (Admin)</span>
+            <i class="fas fa-arrow-right text-muted"></i>
+            <span class="badge bg-dark p-2">FastAPI (ML)</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+<!-- Tunisian Top Bar -->
+<div class="tunisian-top-bar">
+  <div class="top-bar-content">
+    <span class="khomsa">🧿</span>
+    <span class="arabic">مرحباً بكم في سوقي</span>
+    <span class="sep">|</span>
+    <span>Bienvenue sur la vitrine de l'Héritage Tunisien</span>
+    <span class="sep">|</span>
+    <span class="khomsa">🖐🏽</span>
+  </div>
+</div>
+
+<!-- Main Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <span class="arabic-logo" routerLink="/">سوقي</span>
+      <div class="logo-text">
+        <a routerLink="/" style="text-decoration:none;"><span class="brand-name">Sougui<span class="dot">.tn</span></span></a>
+        <span class="subtitle">Artisanat d'Excellence</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dar El Dyaf (Accueil)</a></li>
+      <li><a routerLink="/souk" routerLinkActive="active">Bab El Souk (Boutique)</a></li>
+      <li><a routerLink="/maalems" routerLinkActive="active">Nos Maâlems</a></li>
+      <li><a href="#">Héritage Tunisien</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" routerLink="/couffin" routerLinkActive="active">
+        <span class="icon">🧺</span> Mon Couffin <span class="cart-badge" *ngIf="cartCount > 0">{{cartCount}}</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="zellige-line"></div>
+
+<!-- ROUTER OUTLET INJECTS PAGES DYNAMICALLY HERE -->
+<router-outlet></router-outlet>
+
+<!-- Detailed Footer -->
+<footer class="footer">
+  <div class="zellige-line"></div>
+  <div class="footer-content">
+    <h2 class="arabic-logo" style="color: white; font-size: 3rem; margin-bottom: 20px;">سوقي</h2>
+    <p>© 2026 Sougui.tn - Tous droits réservés.</p>
+    <p class="arabic" style="color: var(--color-carthage-gold); font-size: 1.2rem; margin-top: 10px;">صنع في تونس بكل حب</p>
+  </div>
+</footer>

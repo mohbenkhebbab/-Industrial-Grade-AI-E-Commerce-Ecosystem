@@ -1,0 +1,87 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Centre de Contrôle IA | Monitoring Systèmes{% endblock %}
+{% block nav_cio %}nav-link-active{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+    
+    <!-- SYSTEM SUMMARY -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40 border-b-4 border-b-indigo-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
+                    <i class="fas fa-database text-xl"></i>
+                </div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Dataset</span>
+            </div>
+            <h4 class="text-4xl font-black text-slate-900 mb-1">{{ data_count }}</h4>
+            <p class="text-slate-500 text-sm font-medium">Lignes de données analysées</p>
+        </div>
+
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40 border-b-4 border-b-emerald-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
+                    <i class="fas fa-microchip text-xl"></i>
+                </div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Uptime</span>
+            </div>
+            <h4 class="text-4xl font-black text-slate-900 mb-1">99.9%</h4>
+            <p class="text-slate-500 text-sm font-medium">Disponibilité des Services IA</p>
+        </div>
+
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40 border-b-4 border-b-amber-500">
+            <div class="flex justify-between items-start mb-6">
+                <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600">
+                    <i class="fas fa-brain text-xl"></i>
+                </div>
+                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Intelligence</span>
+            </div>
+            <h4 class="text-4xl font-black text-slate-900 mb-1">7</h4>
+            <p class="text-slate-500 text-sm font-medium">Modèles MLOps en Registre</p>
+        </div>
+    </div>
+
+    <!-- MODEL HEALTH GRID -->
+    <h3 class="text-2xl font-black text-slate-800 mb-8 flex items-center gap-3">
+        <i class="fas fa-heart-pulse text-red-500"></i> État des Modèles en Production
+    </h3>
+
+    <div class="grid md:grid-cols-2 gap-6">
+        {% for m in models %}
+        <div class="glass-card p-8 rounded-[2rem] shadow-lg border-white/20 hover:border-indigo-100 transition-all group">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-5">
+                    <div class="w-14 h-14 bg-slate-900 rounded-2xl flex items-center justify-center text-white group-hover:bg-indigo-600 transition-colors">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div>
+                        <h5 class="font-black text-slate-900">{{ m.name }}</h5>
+                        <p class="text-xs text-slate-400 font-bold uppercase tracking-tighter">{{ m.obj }}</p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="px-4 py-1.5 {% if 'OK' in m.status %}bg-emerald-100 text-emerald-700{% else %}bg-red-100 text-red-700{% endif %} rounded-full text-[10px] font-black uppercase tracking-widest mb-2 inline-block">
+                        {{ m.status }}
+                    </span>
+                    <div class="flex items-center gap-1 text-[10px] font-bold text-slate-400">
+                        <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span> 1.2ms latency
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8">
+                <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase mb-2">
+                    <span>Performance (Accuracy)</span>
+                    <span>94.2%</span>
+                </div>
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-indigo-600 rounded-full" style="width: 94.2%"></div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Mon Profil | Paramètres de Compte{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto animate__animated animate__fadeIn">
+    
+    <div class="grid lg:grid-cols-3 gap-10">
+        
+        <!-- LEFT: Identity Card (Holographic) -->
+        <div class="lg:col-span-1">
+            <div class="bg-slate-900 rounded-[3rem] p-10 text-white shadow-2xl relative overflow-hidden h-full group">
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-1000"></div>
+                <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-1000"></div>
+                
+                <div class="relative z-10 flex flex-col items-center text-center">
+                    <div class="w-32 h-32 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500 to-purple-500 p-1 mb-8 shadow-2xl">
+                        <div class="w-full h-full rounded-[2.4rem] bg-slate-900 flex items-center justify-center overflow-hidden">
+                            <img src="https://ui-avatars.com/api/?name={{ user.first_name }}&size=128&background=6366f1&color=fff" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-3xl font-black mb-2">{{ user.get_full_name|default:user.username }}</h2>
+                    <p class="text-indigo-400 font-bold text-sm uppercase tracking-widest mb-10">{{ role }}</p>
+                    
+                    <div class="w-full space-y-4">
+                        <div class="bg-white/5 p-5 rounded-3xl border border-white/5 text-left">
+                            <p class="text-[10px] font-bold opacity-40 uppercase mb-1">Email Officiel</p>
+                            <p class="font-medium truncate">{{ user.email }}</p>
+                        </div>
+                        <div class="bg-white/5 p-5 rounded-3xl border border-white/5 text-left">
+                            <p class="text-[10px] font-bold opacity-40 uppercase mb-1">Dernière Connexion</p>
+                            <p class="font-medium">{{ last_login|date:"d M Y, H:i" }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Security & Permissions -->
+        <div class="lg:col-span-2 space-y-10">
+            
+            <!-- Security Status -->
+            <div class="glass-card p-10 rounded-[3rem] shadow-xl border-white/40">
+                <h3 class="text-xl font-black text-slate-800 mb-8 flex items-center gap-3">
+                    <i class="fas fa-shield-halved text-emerald-500"></i> Sécurité du Compte
+                </h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="flex items-center gap-4 p-5 bg-emerald-50 rounded-3xl border border-emerald-100">
+                        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-emerald-600 shadow-sm">
+                            <i class="fas fa-check-double"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black text-emerald-800 uppercase">Statut</p>
+                            <p class="text-sm font-bold text-emerald-600">Compte Vérifié</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4 p-5 bg-indigo-50 rounded-3xl border border-indigo-100">
+                        <div class="w-12 h-12 bg-white rounded-2xl flex items-center justify-center text-indigo-600 shadow-sm">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-black text-indigo-800 uppercase">2FA</p>
+                            <p class="text-sm font-bold text-indigo-600">Activé (Standard)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Permissions -->
+            <div class="glass-card p-10 rounded-[3rem] shadow-xl border-white/40">
+                <h3 class="text-xl font-black text-slate-800 mb-8 flex items-center gap-3">
+                    <i class="fas fa-fingerprint text-indigo-500"></i> Privilèges Écosystème IA
+                </h3>
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 hover:bg-slate-50 rounded-2xl transition-all">
+                        <div class="flex items-center gap-4">
+                            <i class="fas fa-brain text-slate-400"></i>
+                            <span class="font-bold text-slate-700">Accès Inférence Modèles</span>
+                        </div>
+                        <span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-[10px] font-black uppercase">Full Access</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-4">
+                <button onclick="openPasswordModal()" class="flex-1 bg-slate-900 hover:bg-black text-white font-black py-5 rounded-3xl transition-all shadow-xl active:scale-95">
+                    Changer le Mot de Passe
+                </button>
+                <button class="px-8 bg-white border border-slate-200 text-slate-600 hover:text-red-600 hover:border-red-100 font-black py-5 rounded-3xl transition-all shadow-sm active:scale-95">
+                    Signaler un bug
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PASSWORD MODAL (CENTERED WIDGET) -->
+<div id="password-modal" class="fixed inset-0 z-[150] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm hidden animate__animated animate__fadeIn">
+    <div class="bg-white w-full max-w-lg rounded-[3rem] shadow-2xl border border-slate-100 overflow-hidden animate__animated animate__zoomIn">
+        <div class="p-8 border-b border-slate-50 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-indigo-100">
+                    <i class="fas fa-key text-sm"></i>
+                </div>
+                <h3 class="text-xl font-black text-slate-800 tracking-tight">Sécurité</h3>
+            </div>
+            <button onclick="closePasswordModal()" class="w-10 h-10 rounded-full hover:bg-slate-50 text-slate-400 flex items-center justify-center transition-all">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form method="POST" class="p-8 space-y-6">
+            {% csrf_token %}
+            <input type="hidden" name="change_password" value="1">
+            
+            {% if password_form.errors %}
+                <div class="p-4 bg-red-50 border border-red-100 rounded-2xl">
+                    <ul class="text-xs text-red-500 font-bold space-y-1">
+                        {% for field, errors in password_form.errors.items %}
+                            {% for error in errors %}
+                                <li>• {{ error }}</li>
+                            {% endfor %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <div class="space-y-4">
+                {% for field in password_form %}
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-slate-400 uppercase ml-2">{{ field.label }}</label>
+                    <div class="relative">
+                        <div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-300">
+                            <i class="fas fa-lock text-sm"></i>
+                        </div>
+                        <input type="password" name="{{ field.name }}" 
+                               class="w-full bg-slate-50 border border-slate-200 rounded-2xl py-4 pl-12 pr-4 outline-none focus:ring-2 focus:ring-indigo-500 transition-all font-medium text-slate-700 text-sm">
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="w-full bg-slate-900 hover:bg-black text-white font-black py-4 rounded-2xl shadow-xl transition-all active:scale-[0.98]">
+                Confirmer la mise à jour
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openPasswordModal() {
+        document.getElementById('password-modal').classList.remove('hidden');
+    }
+    function closePasswordModal() {
+        document.getElementById('password-modal').classList.add('hidden');
+    }
+    {% if show_modal %}
+        openPasswordModal();
+    {% endif %}
+</script>
+{% endblock %}

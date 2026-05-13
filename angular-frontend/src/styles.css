@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Ultra Authentic Palette */
+  --color-bg: #F9F6F0; /* Sable fin très clair */
+  --color-surface: #ffffff;
+  
+  --color-sidi-blue: #0A5A97; /* Le vrai bleu des portes de Sidi Bou Saïd */
+  --color-medina-red: #A32A29; /* Rouge profond de la Chéchia */
+  --color-carthage-gold: #D4AF37; /* Laiton / Bronze des plateaux de Kairouan */
+  --color-olive-dark: #4A5320; /* Vert olive ancien */
+
+  --color-text-main: #1D1B1B; 
+  --color-text-muted: #5A544C; 
+  --color-border: #E8E0D5;
+  
+  --font-arabic: 'Aref Ruqaa', serif; /* Calligraphie classique */
+  --font-heading: 'Amiri', serif; /* Arabe/Latin majestueux */
+  --font-body: 'Montserrat', sans-serif; /* Moderne et très lisible */
+  
+  --shadow-sm: 0 4px 15px rgba(10, 90, 151, 0.08); /* Ombre bleutée */
+  --shadow-md: 0 10px 30px rgba(163, 42, 41, 0.15); /* Ombre rouge chaude */
+  --radius-arch: 140px 140px 12px 12px; /* L'Arcure architecturale tunisienne */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  /* Subtil motif de fond oriental en pointillé */
+  background-image: repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.05) 0, rgba(212, 175, 55, 0.05) 2px, transparent 2px, transparent 12px);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-text-main);
+}

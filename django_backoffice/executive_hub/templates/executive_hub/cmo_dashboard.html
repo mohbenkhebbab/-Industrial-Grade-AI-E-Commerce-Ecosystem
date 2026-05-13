@@ -1,0 +1,231 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Bureau Marketing | Intelligence Clients{% endblock %}
+{% block nav_cmo %}nav-link-active{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+    
+    <!-- STATS ROW -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div class="glass-card p-6 rounded-3xl shadow-sm border-slate-100 flex items-center gap-5">
+            <div class="w-14 h-14 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
+                <i class="fas fa-users text-xl"></i>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Clients Totaux</p>
+                <h4 class="text-2xl font-black text-slate-900">{{ total_clients }}</h4>
+            </div>
+        </div>
+        <div class="glass-card p-6 rounded-3xl shadow-sm border-slate-100 flex items-center gap-5">
+            <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
+                <i class="fas fa-arrow-trend-up text-xl"></i>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Taux de Rachat</p>
+                <h4 class="text-2xl font-black text-slate-900">64.2%</h4>
+            </div>
+        </div>
+        <div class="glass-card p-6 rounded-3xl shadow-sm border-slate-100 flex items-center gap-5">
+            <div class="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600">
+                <i class="fas fa-star text-xl"></i>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Score IA Global</p>
+                <h4 class="text-2xl font-black text-slate-900">8.4/10</h4>
+            </div>
+        </div>
+        <div class="glass-card p-6 rounded-3xl shadow-sm border-slate-100 flex items-center gap-5">
+            <div class="w-14 h-14 bg-purple-50 rounded-2xl flex items-center justify-center text-purple-600">
+                <i class="fas fa-tags text-xl"></i>
+            </div>
+            <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Nouveaux Produits</p>
+                <h4 class="text-2xl font-black text-slate-900">12</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN GRAPHS -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+        <!-- Segments Chart -->
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-black text-slate-800">Segmentation Comportementale</h3>
+                <button class="text-slate-400 hover:text-indigo-600 transition-colors"><i class="fas fa-expand"></i></button>
+            </div>
+            <div class="h-[400px] flex items-center justify-center">
+                {{ cmo_graph|safe }}
+            </div>
+        </div>
+
+        <!-- Popularity Chart -->
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40">
+            <div class="flex justify-between items-center mb-8">
+                <h3 class="text-xl font-black text-slate-800">Popularité des Articles (IA)</h3>
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-bold text-slate-500 uppercase">Top 10</span>
+                </div>
+            </div>
+            <div class="h-[400px]">
+                {{ prod_graph|safe }}
+            </div>
+        </div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="grid md:grid-cols-2 gap-8 mb-10">
+        <a href="{% url 'cmo_best_seller' %}" class="bg-slate-900 p-8 rounded-[2.5rem] text-white hover:bg-black transition-all group overflow-hidden relative">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+            <div class="relative z-10">
+                <h4 class="text-2xl font-black mb-2">Prédicteur de "Best Seller"</h4>
+                <p class="text-slate-400 mb-6">Analysez vos nouveaux produits via l'IA avant leur mise en vente.</p>
+                <span class="inline-flex items-center gap-2 text-indigo-400 font-bold text-sm uppercase tracking-widest">
+                    Lancer l'Analyse <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                </span>
+            </div>
+        </a>
+        <a href="{% url 'cmo_crm' %}" class="bg-indigo-600 p-8 rounded-[2.5rem] text-white hover:bg-indigo-700 transition-all group overflow-hidden relative shadow-xl shadow-indigo-200">
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+            <div class="relative z-10">
+                <h4 class="text-2xl font-black mb-2">Intelligence CRM Hybride</h4>
+                <p class="text-indigo-100 mb-6">Explorez les profils clients avec scoring prédictif et SQL Server.</p>
+                <span class="inline-flex items-center gap-2 text-white font-bold text-sm uppercase tracking-widest">
+                    Ouvrir le CRM <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform"></i>
+                </span>
+            </div>
+        </a>
+    </div>
+
+    <!-- ========== COMPLAINTS DEBRIEFING SECTION ========== -->
+    <div class="mb-4">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 bg-red-100 rounded-2xl flex items-center justify-center text-red-500">
+                <i class="fas fa-comment-dots text-xl"></i>
+            </div>
+            <div>
+                <h3 class="text-2xl font-black text-slate-900">Debriefing Réclamations Maâlems</h3>
+                <p class="text-slate-400 text-sm">Toutes les réclamations clients traitées par l'IA en temps réel</p>
+            </div>
+            <span class="ml-auto bg-red-500 text-white px-4 py-1.5 rounded-full text-xs font-bold animate-pulse">{{ open_complaints }} Ouvert(s)</span>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="glass-card p-6 rounded-2xl border border-red-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-red-50 rounded-xl flex items-center justify-center text-red-500 text-xl font-black">{{ total_complaints }}</div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Réclamations</p>
+                    <p class="text-lg font-black text-slate-800">Depuis le début</p>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-amber-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-500 text-xl font-black">{{ open_complaints }}</div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">En cours</p>
+                    <p class="text-lg font-black text-slate-800">À traiter</p>
+                </div>
+            </div>
+            <div class="glass-card p-6 rounded-2xl border border-indigo-100 flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-500"><i class="fas fa-user-tie"></i></div>
+                <div>
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Maâlem + Réclamé</p>
+                    <p class="text-sm font-black text-slate-800 truncate max-w-[160px]">{{ top_artisan }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaints Table -->
+        <div class="glass-card rounded-[2rem] shadow-xl border-white/40 overflow-hidden">
+            {% if complaints %}
+            <div class="overflow-x-auto overflow-y-auto max-h-[500px] custom-scrollbar-red">
+                <table class="w-full text-left border-collapse">
+                    <thead class="sticky top-0 bg-slate-900 text-white z-10">
+                        <tr>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Ticket</th>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Client</th>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Maâlem</th>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Spécialité</th>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Date</th>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Statut</th>
+                            <th class="py-4 px-5 text-xs font-bold uppercase tracking-wider">Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for complaint in complaints %}
+                        <tr class="border-b border-slate-100 hover:bg-rose-50/40 transition cursor-pointer"
+                            onclick="toggleComplaintDetail('detail-{{ forloop.counter }}')">
+                            <td class="py-4 px-5">
+                                <span class="font-mono text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded-lg">{{ complaint.ticket }}</span>
+                            </td>
+                            <td class="py-4 px-5 font-bold text-indigo-600">{{ complaint.client_name }}</td>
+                            <td class="py-4 px-5 text-slate-800 font-medium">{{ complaint.artisan_name }}</td>
+                            <td class="py-4 px-5">
+                                <span class="bg-amber-100 text-amber-700 px-2 py-1 rounded-lg text-xs font-bold">{{ complaint.artisan_specialty }}</span>
+                            </td>
+                            <td class="py-4 px-5 text-slate-500 text-sm">{{ complaint.created_at }}</td>
+                            <td class="py-4 px-5">
+                                <span class="bg-red-100 text-red-600 px-3 py-1 rounded-full text-xs font-bold">{{ complaint.status }}</span>
+                            </td>
+                            <td class="py-4 px-5 text-indigo-400 hover:text-indigo-600">
+                                <i class="fas fa-chevron-down text-sm transition-transform" id="icon-{{ forloop.counter }}"></i>
+                            </td>
+                        </tr>
+                        <!-- Expanded Detail Row -->
+                        <tr id="detail-{{ forloop.counter }}" class="hidden bg-gradient-to-r from-slate-50 to-indigo-50/30">
+                            <td colspan="7" class="px-6 py-5">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-white rounded-2xl p-4 border border-slate-100 shadow-sm">
+                                        <p class="text-xs font-bold text-red-400 uppercase tracking-wider mb-2">
+                                            <i class="fas fa-user"></i> Message du Client
+                                        </p>
+                                        <p class="text-slate-700 text-sm leading-relaxed italic">"{{ complaint.message }}"</p>
+                                    </div>
+                                    <div class="bg-indigo-50 rounded-2xl p-4 border border-indigo-100 shadow-sm">
+                                        <p class="text-xs font-bold text-indigo-500 uppercase tracking-wider mb-2">
+                                            <i class="fas fa-robot"></i> Réponse IA Sougui
+                                        </p>
+                                        <p class="text-slate-700 text-sm leading-relaxed">{{ complaint.ai_reply }}</p>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="text-center py-16 text-slate-400">
+                <i class="fas fa-comment-slash text-4xl mb-4 block"></i>
+                <p class="font-semibold">Aucune réclamation reçue pour le moment.</p>
+                <p class="text-sm mt-1">Les réclamations de la boutique <strong>Nos Maâlems</strong> apparaîtront ici.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+
+<style>
+.custom-scrollbar-red::-webkit-scrollbar { width: 6px; }
+.custom-scrollbar-red::-webkit-scrollbar-thumb { background: #fca5a5; border-radius: 8px; }
+.custom-scrollbar-red::-webkit-scrollbar-track { background: #fff1f2; border-radius: 8px; }
+</style>
+
+<script>
+function toggleComplaintDetail(id) {
+    const row = document.getElementById(id);
+    const num = id.replace('detail-', '');
+    const icon = document.getElementById('icon-' + num);
+    if (row.classList.contains('hidden')) {
+        row.classList.remove('hidden');
+        if (icon) icon.style.transform = 'rotate(180deg)';
+    } else {
+        row.classList.add('hidden');
+        if (icon) icon.style.transform = 'rotate(0deg)';
+    }
+}
+</script>
+
+{% endblock %}
+

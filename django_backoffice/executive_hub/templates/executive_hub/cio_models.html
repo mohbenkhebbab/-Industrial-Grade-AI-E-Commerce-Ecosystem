@@ -1,0 +1,32 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Répertoire des Modèles (ML Registry){% endblock %}
+{% block nav_cio %}active{% endblock %}
+
+{% block content %}
+<div class="row g-4 animate__animated animate__fadeIn">
+    {% for model in catalog %}
+    <div class="col-md-6">
+        <div class="card h-100 shadow-sm border-0" style="border-left: 5px solid var(--color-sidi-blue) !important;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="fw-bold text-primary mb-0">{{ model.name }}</h5>
+                    <span class="badge bg-light text-muted border">.joblib</span>
+                </div>
+                <p class="text-muted small mb-3"><i class="fas fa-file-code me-2"></i> Fichier : <code>{{ model.file }}</code></p>
+                <p class="mb-4">{{ model.desc }}</p>
+                <div class="bg-light p-3 rounded">
+                    <div class="small text-muted mb-1 text-uppercase fw-bold">Usage Dashboard :</div>
+                    <div class="fw-bold text-dark"><i class="fas fa-map-signs me-2 text-info"></i> {{ model.use_case }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="alert alert-info mt-5 p-4 shadow-sm border-0">
+    <h5 class="fw-bold"><i class="fas fa-info-circle me-2"></i> Note Technique MLOps</h5>
+    <p class="mb-0">Les modèles sont chargés dynamiquement depuis le répertoire <code>02_ML_Engineering/models/</code>. Toute mise à jour des fichiers .joblib est automatiquement prise en compte au redémarrage du serveur Django.</p>
+</div>
+{% endblock %}

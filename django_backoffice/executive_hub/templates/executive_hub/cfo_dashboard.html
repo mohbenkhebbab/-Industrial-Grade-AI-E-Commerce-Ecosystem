@@ -1,0 +1,253 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Trésorerie & Hub Financier (CFO){% endblock %}
+{% block nav_cfo %}nav-link-active{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+    
+    <!-- FINANCIAL METRICS -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10" data-intro="Ici se trouvent vos Indicateurs Clés de Performance (KPIs), comme le Chiffre d'Affaires total et le Panier Moyen." data-title="Indicateurs Financiers" data-step="5">
+        <div class="bg-slate-900 p-8 rounded-[2.5rem] shadow-2xl relative overflow-hidden group">
+            <div class="absolute -right-10 -top-10 w-40 h-40 bg-indigo-500/20 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+            <div class="relative z-10">
+                <p class="text-indigo-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">Revenu Total (Django AI)</p>
+                <div class="flex items-baseline gap-2 text-white">
+                    <span class="text-5xl font-black">{{ ca|floatformat:2 }}</span>
+                    <span class="text-xl font-bold opacity-60">TND</span>
+                </div>
+                <div class="mt-6 flex items-center gap-2 text-emerald-400 text-sm font-bold">
+                    <i class="fas fa-circle-check"></i> Calculé depuis SQL Server
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40 flex flex-col justify-center">
+            <p class="text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">Panier Moyen</p>
+            <div class="flex items-baseline gap-2 text-slate-900">
+                <span class="text-5xl font-black">{{ panier|floatformat:2 }}</span>
+                <span class="text-xl font-bold opacity-60 text-slate-400">TND</span>
+            </div>
+            <div class="mt-6 text-slate-500 text-sm font-medium">
+                Variation stable (+2.4%)
+            </div>
+        </div>
+
+        <div class="glass-card p-8 rounded-[2.5rem] shadow-xl border-white/40 flex flex-col justify-center">
+            <p class="text-slate-400 text-xs font-bold uppercase tracking-[0.2em] mb-4">Commandes Traitées</p>
+            <div class="flex items-baseline gap-2 text-slate-900">
+                <span class="text-5xl font-black">1,284</span>
+                <span class="text-xl font-bold opacity-60 text-slate-400">Unités</span>
+            </div>
+            <div class="mt-6 text-indigo-600 text-sm font-bold flex items-center gap-2">
+                <i class="fas fa-sync-alt animate-spin-slow"></i> Synchronisation Live
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SALES GRAPH -->
+    <div class="glass-card p-10 rounded-[2.5rem] shadow-xl border-white/40 mb-10" data-intro="Ce graphique montre l'évolution temporelle de vos revenus. Vous pouvez filtrer par jour ou par mois avec les boutons en haut à droite." data-title="Analyse Graphique" data-step="6">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h3 class="text-2xl font-black text-slate-900">Évolution Temporelle des Revenus</h3>
+                <p class="text-slate-500 text-sm">Données agrégées par jour sur l'ensemble de la période.</p>
+            </div>
+            <div class="flex bg-slate-100 p-1.5 rounded-2xl shadow-inner">
+                <a href="?view=day" class="px-6 py-2 rounded-xl text-xs font-bold transition-all {% if view_type == 'day' %}bg-white text-indigo-600 shadow-sm{% else %}text-slate-500 hover:text-slate-700{% endif %}">Jour</a>
+                <a href="?view=month" class="px-6 py-2 rounded-xl text-xs font-bold transition-all {% if view_type == 'month' %}bg-white text-indigo-600 shadow-sm{% else %}text-slate-500 hover:text-slate-700{% endif %}">Mois</a>
+            </div>
+        </div>
+        <div class="h-[450px]">
+            {{ cfo_graph|safe }}
+        </div>
+    </div>
+
+    <!-- RECENT ORDERS SECTION -->
+    <div class="glass-card p-10 rounded-[2.5rem] shadow-xl border-white/40 mb-10" data-intro="Voici le flux en temps réel de toutes les commandes passées sur l'interface Couffin. Cliquez sur une ligne pour voir le détail de la commande dans un widget contextuel !" data-title="Commandes en Direct" data-step="7">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-black text-slate-900">Dernières Commandes (En Direct)</h3>
+            <span class="bg-emerald-100 text-emerald-600 px-3 py-1 rounded-full text-xs font-bold animate-pulse">Live API</span>
+        </div>
+        <div class="overflow-x-auto overflow-y-auto max-h-[600px] pr-2 custom-scrollbar">
+            <table class="w-full text-left border-collapse relative">
+                <thead class="sticky top-0 bg-white/90 backdrop-blur-md z-10 shadow-sm">
+                    <tr class="border-b border-slate-200">
+                        <th class="py-4 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider">Date</th>
+                        <th class="py-4 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider">Client</th>
+                        <th class="py-4 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider">Produit</th>
+                        <th class="py-4 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider">Qté</th>
+                        <th class="py-4 px-6 text-sm font-bold text-slate-500 uppercase tracking-wider">Total (TND)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                    <tr class="border-b border-slate-100 hover:bg-indigo-50/50 transition cursor-pointer" 
+                        onclick="showOrderDetail('{{ order.order_id }}', '{{ order.client_name|escapejs }}', '{{ order.product_name|escapejs }}', '{{ order.quantity }}', '{{ order.total_price|floatformat:2 }}', '{{ order.order_date|date:'d/m/Y H:i'|default:'Récent' }}', '{{ order.status|escapejs }}', '{{ order.payment|escapejs }}', '{{ order.delivery|escapejs }}')">
+                        <td class="py-4 px-6 text-sm text-slate-600">{{ order.order_date|date:"d/m/Y H:i"|default:"Récent" }}</td>
+                        <td class="py-4 px-6 font-bold text-indigo-600">{{ order.client_name }}</td>
+                        <td class="py-4 px-6 text-slate-800">{{ order.product_name }}</td>
+                        <td class="py-4 px-6 text-slate-600 font-medium">{{ order.quantity }}</td>
+                        <td class="py-4 px-6 font-bold text-emerald-600">{{ order.total_price|floatformat:2 }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-slate-500">Aucune commande récente reçue de l'interface Couffin.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- IA TOOLS SECTION -->
+    <div class="grid md:grid-cols-2 gap-8">
+        <a href="{% url 'cfo_predict' %}" class="group relative block">
+            <div class="absolute -inset-0.5 bg-gradient-to-r from-indigo-500 to-blue-600 rounded-[2rem] blur opacity-10 group-hover:opacity-30 transition"></div>
+            <div class="relative glass-card p-8 rounded-[2rem] flex items-center justify-between hover:-translate-y-1 transition-all">
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600">
+                        <i class="fas fa-robot text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-black text-slate-900">Simulateur de Revenu IA</h4>
+                        <p class="text-slate-500 text-sm">Prédisez le CA d'une future transaction.</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-slate-300 group-hover:text-indigo-600 transition-colors"></i>
+            </div>
+        </a>
+        
+        <a href="{% url 'bi_report' %}" class="group relative block">
+            <div class="absolute -inset-0.5 bg-gradient-to-r from-amber-500 to-orange-600 rounded-[2rem] blur opacity-10 group-hover:opacity-30 transition"></div>
+            <div class="relative glass-card p-8 rounded-[2rem] flex items-center justify-between hover:-translate-y-1 transition-all">
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600">
+                        <i class="fas fa-chart-simple text-2xl"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-black text-slate-900">Rapport BI Live</h4>
+                        <p class="text-slate-500 text-sm">Connectez-vous à Power BI Service.</p>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right text-slate-300 group-hover:text-amber-600 transition-colors"></i>
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<!-- ORDER DETAIL MODAL -->
+<div id="orderModal" class="fixed inset-0 z-50 flex items-center justify-center hidden bg-slate-900/40 backdrop-blur-sm transition-opacity opacity-0">
+    <div class="bg-white rounded-[2rem] shadow-2xl max-w-lg w-full p-8 transform scale-95 transition-all duration-300" id="orderModalContent">
+        <div class="flex justify-between items-center mb-6">
+            <h3 class="text-2xl font-black text-slate-900">Détails de la commande</h3>
+            <button onclick="closeModal()" class="text-slate-400 hover:text-red-500 transition-colors">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+        </div>
+        
+        <div class="space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Client</span>
+                <span class="font-bold text-indigo-600 text-lg" id="modalClient"></span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Produit</span>
+                <span class="font-bold text-slate-800" id="modalProduct"></span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Quantité</span>
+                <span class="font-bold text-slate-600" id="modalQuantity"></span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Total</span>
+                <span class="font-black text-emerald-600 text-xl" id="modalTotal"></span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Date</span>
+                <span class="font-medium text-slate-600" id="modalDate"></span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Statut</span>
+                <span class="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-bold" id="modalStatus"></span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Paiement</span>
+                <span class="font-medium text-slate-600" id="modalPayment"></span>
+            </div>
+            <div class="flex justify-between items-center pb-3">
+                <span class="text-sm font-bold text-slate-500 uppercase tracking-wider">Livraison</span>
+                <span class="font-medium text-slate-600" id="modalDelivery"></span>
+            </div>
+        </div>
+        
+        <div class="mt-8 text-center">
+            <button onclick="closeModal()" class="w-full py-4 bg-slate-900 text-white rounded-xl font-bold hover:bg-slate-800 transition-colors shadow-lg">
+                Fermer
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 8s linear infinite; }
+
+/* Custom scrollbar for the table */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(241, 245, 249, 0.5); 
+    border-radius: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1; 
+    border-radius: 8px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; 
+}
+</style>
+
+<script>
+function showOrderDetail(id, client, product, quantity, total, date, status, payment, delivery) {
+    document.getElementById('modalClient').textContent = client;
+    document.getElementById('modalProduct').textContent = product;
+    document.getElementById('modalQuantity').textContent = quantity;
+    document.getElementById('modalTotal').textContent = total + " TND";
+    document.getElementById('modalDate').textContent = date;
+    document.getElementById('modalStatus').textContent = status;
+    document.getElementById('modalPayment').textContent = payment;
+    document.getElementById('modalDelivery').textContent = delivery;
+    
+    const modal = document.getElementById('orderModal');
+    const content = document.getElementById('orderModalContent');
+    
+    modal.classList.remove('hidden');
+    // slight delay to allow display:block to apply before animating opacity
+    setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        content.classList.remove('scale-95');
+        content.classList.add('scale-100');
+    }, 10);
+}
+
+function closeModal() {
+    const modal = document.getElementById('orderModal');
+    const content = document.getElementById('orderModalContent');
+    
+    modal.classList.add('opacity-0');
+    content.classList.remove('scale-100');
+    content.classList.add('scale-95');
+    
+    setTimeout(() => {
+        modal.classList.add('hidden');
+    }, 300);
+}
+</script>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Analyse des Segments Marché (KMeans){% endblock %}
+{% block nav_cmo %}active{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card p-4 shadow-sm" style="border-left: 10px solid var(--color-sidi-blue);">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="fw-bold mb-1">Intelligence Clientèle</h3>
+                    <p class="text-muted mb-0">Base de données : <strong>{{ data_len }}</strong> transactions analysées par clustering.</p>
+                </div>
+                <div class="badge p-3" style="background: rgba(10, 90, 151, 0.1); color: var(--color-sidi-blue); border-radius: 12px;">
+                    <i class="fas fa-microchip me-2"></i> Algorithme KMeans Actif
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    {% for id, label in labels.items %}
+    <div class="col-md-4">
+        <div class="card p-4 shadow-sm h-100 transition-hover" style="border-top: 5px solid var(--color-carthage-gold);">
+            <div class="text-center mb-3">
+                <div class="display-4">{{ label|truncatechars:3 }}</div>
+                <h4 class="fw-bold mt-2">{{ label|slice:"3:" }}</h4>
+            </div>
+            <hr>
+            <div class="small text-muted mb-3">
+                {% if id == 0 %}💎 Clients les plus précieux, fidélité haute.
+                {% elif id == 1 %}🚀 Fort potentiel d'achat, très actifs.
+                {% elif id == 2 %}⚠️ Attention : baisse d'activité détectée.
+                {% elif id == 3 %}🌱 Nouveaux clients à fidéliser rapidement.
+                {% else %}💰 Profil économe, sensibles aux remises.
+                {% endif %}
+            </div>
+            <div class="d-grid">
+                <a href="{% url 'cmo_crm' %}?segment={{ id }}" class="btn btn-outline-primary btn-sm rounded-pill">
+                    Voir les clients <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-12">
+        <div class="card p-4 shadow-sm">
+            <h4 class="fw-bold mb-4"><i class="fas fa-chart-pie me-2"></i> Méthodologie Clustering</h4>
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <i class="fas fa-wallet fa-2x text-warning mb-2"></i>
+                    <h6>CA Moyen</h6>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-shopping-basket fa-2x text-warning mb-2"></i>
+                    <h6>Fréquence</h6>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-box-open fa-2x text-warning mb-2"></i>
+                    <h6>Volume (Log)</h6>
+                </div>
+                <div class="col-md-3">
+                    <i class="fas fa-percentage fa-2x text-warning mb-2"></i>
+                    <h6>Taux Remise</h6>
+                </div>
+            </div>
+            <p class="mt-4 text-center text-muted small">
+                Ces 4 variables sont normalisées par un <strong>StandardScaler</strong> avant d'être traitées par l'algorithme KMeans.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

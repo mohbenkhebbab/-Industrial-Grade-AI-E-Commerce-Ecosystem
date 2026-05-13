@@ -1,0 +1,19 @@
+2026-04-28 00:42:57,318 - mlops.main - INFO - Starting MLOps pipeline
+2026-04-28 00:42:57,319 - mlops.main - INFO - Loading processed dataset: dataset_ml_features.csv
+2026-04-28 00:42:57,328 - src.data_loader - INFO - ✅ Processed data chargées: dataset_ml_features.csv
+2026-04-28 00:42:57,329 - src.data_loader - INFO -    Shape: (372, 30)
+2026-04-28 00:42:57,332 - src.data_loader - INFO -    Memory: 0.09 MB
+2026-04-28 00:42:57,332 - mlops.main - INFO - Preprocessing data...
+2026-04-28 00:42:57,354 - src.preprocessing - INFO -   Missing values handling: (372, 30) → (372, 30)
+2026-04-28 00:42:57,363 - src.preprocessing - INFO -   Outliers removed (iqr): 264 rows
+2026-04-28 00:42:57,653 - src.model_training - INFO - 🔨 Training Regression Model...
+2026-04-28 00:43:01,441 - src.model_training - INFO - ✅ Regression model trained and logged to MLflow
+2026-04-28 00:43:01,485 - src.metrics - INFO - 📊 Regression Metrics:
+2026-04-28 00:43:01,486 - src.metrics - INFO -    mse: 0.0006
+2026-04-28 00:43:01,487 - src.metrics - INFO -    rmse: 0.0239
+2026-04-28 00:43:01,487 - src.metrics - INFO -    r2: 0.9980
+2026-04-28 00:43:01,488 - src.metrics - INFO -    mae: 0.0129
+2026-04-28 00:43:01,494 - src.model_training - INFO - 🔨 Training Classification Model...
+2026-04-28 00:43:01,497 - mlops.main - INFO - Skipping classification training (target may be continuous)
+2026-04-28 00:43:01,589 - mlops.main - INFO - Saved model regression -> /app/models/regression_model.joblib
+2026-04-28 00:43:01,591 - mlops.main - INFO - Pipeline finished

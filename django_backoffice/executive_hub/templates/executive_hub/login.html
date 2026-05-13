@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion | Sougui AI Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .bg-gradient-premium { background: radial-gradient(circle at top right, #4F46E5, #000000); }
+    </style>
+</head>
+<body class="bg-gradient-premium min-h-screen flex items-center justify-center p-4">
+
+    <!-- Language Selector -->
+    <div class="absolute top-6 right-6 flex gap-3">
+        <button class="text-white/70 hover:text-white transition text-sm font-medium">EN</button>
+        <span class="text-white/30">|</span>
+        <button class="text-white transition text-sm font-bold border-b-2 border-indigo-500">FR</button>
+    </div>
+
+    <div class="max-w-md w-full animate__animated animate__zoomIn">
+        <div class="glass p-10 rounded-[2rem] shadow-2xl border border-white/20">
+            <!-- Logo & Title -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-600 rounded-2xl shadow-lg shadow-indigo-500/50 mb-6">
+                    <i class="fas fa-brain text-white text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Bienvenue</h1>
+                <p class="text-gray-500 mt-2">Accédez à votre console décisionnelle IA</p>
+            </div>
+
+            <!-- Login Form -->
+            <form method="POST" action="{% url 'login' %}" class="space-y-6">
+                {% csrf_token %}
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Adresse Email</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                            <i class="fas fa-envelope"></i>
+                        </span>
+                        <input type="email" name="username" required 
+                               class="block w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none" 
+                               placeholder="nom@entreprise.com">
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <label class="text-sm font-semibold text-gray-700">Mot de passe</label>
+                        <a href="#" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">Oublié ?</a>
+                    </div>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-gray-400">
+                            <i class="fas fa-lock"></i>
+                        </span>
+                        <input type="password" name="password" required 
+                               class="block w-full pl-11 pr-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all outline-none" 
+                               placeholder="••••••••">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-indigo-200 transition-all active:scale-95">
+                    Se connecter
+                </button>
+            </form>
+
+            <!-- Success Toast (Hidden by default) -->
+            <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-emerald-500 text-white px-6 py-3 rounded-full shadow-xl animate__animated animate__fadeInUp flex items-center gap-3">
+                <i class="fas fa-check-circle"></i>
+                <span class="font-medium">Connexion réussie ! Redirection...</span>
+            </div>
+        </div>
+
+        <p class="text-center text-white/50 mt-8 text-sm">
+            © 2026 Sougui Platform. Powered by Advanced MLOps.
+        </p>
+    </div>
+
+    <script>
+        // Simulate real-time validation / success feedback
+        const form = document.querySelector('form');
+        form.onsubmit = () => {
+            document.getElementById('toast').classList.remove('hidden');
+        };
+    </script>
+</body>
+</html>

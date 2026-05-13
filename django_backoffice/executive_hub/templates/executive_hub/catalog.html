@@ -1,0 +1,78 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+    
+    <!-- Hero Header -->
+    <div class="mb-16 text-center">
+        <h2 class="text-4xl font-black text-slate-800 tracking-tight mb-4">Notre Collection Artisanale</h2>
+        <p class="text-slate-500 font-medium max-w-2xl mx-auto">Parcourez nos trésors organisés par savoir-faire et par tradition. Chaque pièce raconte une histoire unique.</p>
+    </div>
+
+    <!-- Grouped Sections -->
+    {% for category, subcategories in catalog_data.items %}
+    <div class="mb-20">
+        <!-- Category Header -->
+        <div class="flex items-center gap-6 mb-10">
+            <h2 class="text-3xl font-black text-slate-900 bg-indigo-50 px-8 py-4 rounded-[2rem] border border-indigo-100 shadow-sm">
+                {{ category }}
+            </h2>
+            <div class="h-px bg-slate-200 flex-1"></div>
+        </div>
+
+        {% for subcategory, products in subcategories.items %}
+        <div class="mb-12">
+            <!-- Subcategory Title -->
+            <div class="flex items-center gap-3 mb-8 ml-4">
+                <div class="w-2 h-2 bg-indigo-400 rounded-full"></div>
+                <h3 class="text-lg font-bold text-slate-600 uppercase tracking-widest">{{ subcategory }}</h3>
+                <span class="text-xs font-black text-slate-300 ml-2">({{ products|length }} articles)</span>
+            </div>
+
+            <!-- Product Grid for Subcategory -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 px-4">
+                {% for p in products %}
+                <div class="group bg-white rounded-[2.5rem] border border-slate-100 shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 overflow-hidden relative">
+                    <!-- Image Area -->
+                    <div class="h-56 bg-slate-50 relative overflow-hidden">
+                        <img src="{{ p.image|default:'https://images.unsplash.com/photo-1549646849-0fa4b11f71df' }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+
+                    <!-- Content Area -->
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-md font-black text-slate-800 group-hover:text-indigo-600 transition-colors line-clamp-1">{{ p.name }}</h4>
+                            <p class="text-indigo-600 font-black text-lg tracking-tighter">{{ p.price }} DT</p>
+                        </div>
+                        
+                        <p class="text-slate-400 text-[10px] font-bold uppercase mb-4">{{ p.reference|default:"REF-2026" }}</p>
+
+                        <div class="flex items-center justify-between pt-4 border-t border-slate-50">
+                            <div class="flex items-center gap-1">
+                                <i class="fas fa-star text-amber-400 text-[10px]"></i>
+                                <span class="text-[10px] font-bold text-slate-500">Premium</span>
+                            </div>
+                            <button class="w-8 h-8 bg-slate-900 text-white rounded-lg flex items-center justify-center hover:bg-indigo-600 transition-all shadow-md active:scale-90">
+                                <i class="fas fa-plus text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% empty %}
+    <div class="py-20 text-center">
+        <div class="w-20 h-20 bg-slate-100 rounded-3xl flex items-center justify-center mx-auto mb-6 text-slate-300">
+            <i class="fas fa-box-open text-3xl"></i>
+        </div>
+        <p class="text-slate-500 font-bold">Aucun produit trouvé dans votre base SQL Server.</p>
+    </div>
+    {% endfor %}
+
+</div>
+{% endblock %}

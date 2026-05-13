@@ -1,0 +1,55 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Business Intelligence Live | Power BI{% endblock %}
+{% block nav_cfo %}nav-link-active{% endblock %}
+
+{% block content %}
+<div class="animate__animated animate__fadeIn">
+    
+    <!-- HEADER INFO -->
+    <div class="mb-8 flex justify-between items-end">
+        <div>
+            <span class="px-4 py-1.5 bg-amber-100 text-amber-700 rounded-full text-xs font-bold uppercase tracking-widest mb-4 inline-block">Direct Connection</span>
+            <h1 class="text-3xl font-black text-slate-900 tracking-tight">Analyse des Ventes Multi-Canaux</h1>
+            <p class="text-slate-500 font-medium mt-1">Données en temps réel synchronisées avec votre pipeline de vente.</p>
+        </div>
+        <div class="flex gap-4">
+            <button onclick="location.reload()" class="w-12 h-12 bg-white border border-slate-200 rounded-2xl flex items-center justify-center text-slate-500 hover:bg-slate-50 transition-all shadow-sm">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <a href="https://app.powerbi.com/reportEmbed?reportId=da023a65-bfda-48f2-8bc1-8608e26ffd47&autoAuth=true&embeddedDemo=true" target="_blank" 
+               class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-2xl shadow-lg flex items-center gap-2 transition-all active:scale-95">
+                <i class="fas fa-sign-in-alt text-xs"></i> Se Connecter à Power BI
+            </a>
+        </div>
+    </div>
+
+    <!-- POWER BI CONTAINER -->
+    <div class="glass-card p-4 rounded-[2.5rem] shadow-2xl border-white/40 overflow-hidden relative group">
+        <!-- Decoration Shimmer -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+        
+        <div class="relative w-full aspect-video rounded-[1.5rem] overflow-hidden bg-slate-50 border border-slate-100">
+            <iframe 
+                title="Sales Pipeline Power BI Template" 
+                src="https://app.powerbi.com/reportEmbed?reportId=da023a65-bfda-48f2-8bc1-8608e26ffd47&autoAuth=true&embeddedDemo=true" 
+                class="w-full h-full"
+                frameborder="0" 
+                allowFullScreen="true">
+            </iframe>
+        </div>
+
+        <!-- System Footer -->
+        <div class="mt-6 flex items-center justify-between px-4 pb-2">
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Connecté au Cloud Microsoft Azure</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Power_BI_Logo.svg/1200px-Power_BI_Logo.svg.png" class="h-4 opacity-50 grayscale hover:grayscale-0 transition-all cursor-help" alt="Power BI">
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

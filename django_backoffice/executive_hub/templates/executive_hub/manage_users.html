@@ -1,0 +1,92 @@
+{% extends 'executive_hub/base.html' %}
+
+{% block header_title %}Administration | Gestion des Décideurs{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto animate__animated animate__fadeIn">
+    
+    <!-- Stats Header -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+        <div class="glass-card p-6 rounded-3xl border-white/40 shadow-xl">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total Décideurs</p>
+            <p class="text-3xl font-black text-slate-800">{{ users.count }}</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl border-white/40 shadow-xl border-l-4 border-l-indigo-500">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Nouveaux ce mois</p>
+            <p class="text-3xl font-black text-indigo-600">3</p>
+        </div>
+        <div class="glass-card p-6 rounded-3xl border-white/40 shadow-xl">
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Système</p>
+            <p class="text-sm font-bold text-emerald-500 flex items-center gap-2">
+                <span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Synchronisé SQL Server
+            </p>
+        </div>
+    </div>
+
+    <!-- Users Table -->
+    <div class="glass-card rounded-[3rem] shadow-2xl border-white/40 overflow-hidden">
+        <div class="p-8 border-b border-slate-100 bg-white/50 flex justify-between items-center">
+            <h3 class="text-xl font-black text-slate-800 tracking-tight">Liste des Décideurs</h3>
+            <div class="flex gap-3">
+                <input type="text" placeholder="Rechercher un décideur..." class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500 transition-all w-64">
+            </div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left">
+                <thead>
+                    <tr class="bg-slate-50/50">
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Utilisateur</th>
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Rôle Actuel</th>
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Date Inscription</th>
+                        <th class="px-8 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for u in users %}
+                    <tr class="hover:bg-slate-50/50 transition-colors group">
+                        <td class="px-8 py-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-2xl bg-indigo-100 border-2 border-white shadow-sm overflow-hidden flex-shrink-0">
+                                    <img src="https://ui-avatars.com/api/?name={{ u.first_name }}&background=6366f1&color=fff" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold text-slate-800">{{ u.get_full_name|default:u.username }}</p>
+                                    <p class="text-xs text-slate-400 font-medium">{{ u.email }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-8 py-6">
+                            <form action="{% url 'update_user_role' u.id %}" method="POST" class="flex items-center gap-2">
+                                {% csrf_token %}
+                                <select name="role" onchange="this.form.submit()" class="bg-transparent border-none text-xs font-black uppercase tracking-widest p-0 cursor-pointer focus:ring-0
+                                    {% if u.role == 'CIO' %}text-indigo-600{% elif u.role == 'CFO' %}text-emerald-600{% else %}text-amber-600{% endif %}">
+                                    <option value="CIO" {% if u.role == 'CIO' %}selected{% endif %}>CIO - Tech</option>
+                                    <option value="CFO" {% if u.role == 'CFO' %}selected{% endif %}>CFO - Finance</option>
+                                    <option value="CMO" {% if u.role == 'CMO' %}selected{% endif %}>CMO - Marketing</option>
+                                </select>
+                                <i class="fas fa-chevron-down text-[8px] opacity-30"></i>
+                            </form>
+                        </td>
+                        <td class="px-8 py-6">
+                            <p class="text-sm text-slate-500 font-medium">{{ u.date_joined|date:"d M Y" }}</p>
+                        </td>
+                        <td class="px-8 py-6 text-right">
+                            {% if u.id != request.user.id %}
+                            <a href="{% url 'delete_user' u.id %}" onclick="return confirm('Supprimer définitivement ce compte ?')" 
+                               class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-red-50 text-red-500 hover:bg-red-500 hover:text-white transition-all shadow-sm">
+                                <i class="fas fa-trash-alt text-sm"></i>
+                            </a>
+                            {% else %}
+                            <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest italic">C'est vous</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

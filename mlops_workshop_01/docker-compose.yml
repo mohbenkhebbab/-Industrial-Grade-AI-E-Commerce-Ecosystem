@@ -1,0 +1,132 @@
+# ══════════════════════════════════════════════════════════════════════════════
+#  MLOps Workshop — docker-compose.yml
+#
+#  Services:
+#    mlflow      → experiment tracking UI        (port 5000)
+#    trainer     → run full retrain cycle once
+#    api         → REST prediction API           (port 8000)
+#    prometheus  → metrics scraper               (port 9090)
+#    grafana     → live monitoring dashboards    (port 3000)
+#
+#  After `make compose-up`:
+#    MLflow      → http://localhost:5000
+#    API + Docs  → http://localhost:8000/docs
+#    Prometheus  → http://localhost:9090
+#    Grafana     → http://localhost:3000   (admin / admin)
+# ══════════════════════════════════════════════════════════════════════════════
+
+services:
+
+  # ── MLflow Tracking Server ─────────────────────────────────────────────────
+  mlflow:
+    image: iris-mlops-app:latest
+    build: .
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////mlruns/mlflow.db
+      - --default-artifact-root
+      - /mlruns
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --allowed-hosts
+      - "*"  
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlruns
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS --max-time 3 http://127.0.0.1:5000/ > /dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 35s
+
+  # ── Training Job (runs once, then exits) ───────────────────────────────────
+  trainer:
+    image: iris-mlops-app:latest
+    command: python main.py retrain
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - N_ESTIMATORS=${N_ESTIMATORS:-100}
+      - MAX_DEPTH=${MAX_DEPTH:-5}
+      - TEST_SIZE=${TEST_SIZE:-0.2}
+      - MODEL_DIR=/app/models
+      - ARTIFACT_DIR=/mlruns/tmp-artifacts
+    volumes:
+      - model_data:/app/models
+      - ./mlruns:/mlruns
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    restart: "no"
+
+  # ── REST API — serves model + exposes /metrics for Prometheus ──────────────
+  api:
+    image: iris-mlops-app:latest
+    command: uvicorn api:app --host 0.0.0.0 --port 8000
+    environment:
+      - MLFLOW_TRACKING_URI=http://mlflow:5000
+      - MODEL_DIR=/app/models
+      - ARTIFACT_DIR=/mlruns/tmp-artifacts
+      - API_PORT=8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - model_data:/app/models
+      - ./mlruns:/mlruns
+    depends_on:
+      trainer:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Prometheus — scrapes /metrics from the API every 10 s ─────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+      - "--web.console.libraries=/etc/prometheus/console_libraries"
+      - "--web.console.templates=/etc/prometheus/consoles"
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # ── Grafana — reads Prometheus, serves pre-built dashboards ───────────────
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana-datasource.yml:/etc/grafana/provisioning/datasources/datasource.yml:ro
+      - ./monitoring/grafana-dashboard-provider.yml:/etc/grafana/provisioning/dashboards/provider.yml:ro
+      - ./monitoring/iris-dashboard.json:/etc/grafana/dashboards/iris-dashboard.json:ro
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  model_data:
+  prometheus_data:
+  grafana_data:

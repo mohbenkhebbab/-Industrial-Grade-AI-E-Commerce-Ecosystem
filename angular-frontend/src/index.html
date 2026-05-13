@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AngularFrontend</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <script>
+    window.addEventListener('error', function(e) {
+      document.body.innerHTML += '<div style="color:red; background:white; position:fixed; top:50%; left:50%; transform:translate(-50%, -50%); z-index:9999; padding:30px; font-weight:bold; border: 2px solid red; font-size: 20px;">ERREUR JAVASCRIPT: ' + e.message + '<br>' + e.filename + ':' + e.lineno + '</div>';
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      document.body.innerHTML += '<div style="color:red; background:white; position:fixed; top:60%; left:50%; transform:translate(-50%, -50%); z-index:9999; padding:30px; font-weight:bold; border: 2px solid red; font-size: 20px;">PROMISE ERROR: ' + (e.reason ? e.reason.stack || e.reason : 'Unknown') + '</div>';
+    });
+  </script>
+  <app-root>Chargement de l'application...</app-root>
+  <!-- GOOGLE TRANSLATE ENGINE (HIDDEN) -->
+  <div id="google_translate_element" style="position: absolute; left: -9999px; z-index: -1;"></div>
+  <script type="text/javascript">
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'fr', 
+        includedLanguages: 'en,fr,ar', 
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+      }, 'google_translate_element');
+    }
+  </script>
+  <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+  <!-- PREMIUM CUSTOM LANGUAGE SWITCHER -->
+  <style>
+    /* Hide the top Google translate bar if it appears */
+    body { top: 0 !important; }
+    .skiptranslate iframe { display: none !important; }
+    
+    .lang-switcher-container {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 10000;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 2px solid #D4AF37; /* Carthage Gold */
+      color: #0A5A97; /* Sidi Blue */
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .lang-btn:hover {
+      background: #D4AF37;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .lang-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      margin-top: 10px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      display: none;
+      min-width: 150px;
+      transform-origin: top right;
+      animation: scaleIn 0.2s ease forwards;
+    }
+
+    .lang-dropdown.active {
+      display: block;
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .lang-option {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .lang-option:hover {
+      background: #f8fafc;
+      color: #0A5A97;
+    }
+
+    .lang-option img {
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      object-fit: cover;
+    }
+  </style>
+
+  <div class="lang-switcher-container">
+    <button class="lang-btn" onclick="toggleLangMenu()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+      <span id="current-lang">FR</span>
+    </button>
+    <div class="lang-dropdown" id="langDropdown">
+      <div class="lang-option" onclick="changeLang('fr', 'FR')">
+        <img src="https://flagcdn.com/w20/fr.png" alt="FR"> Français
+      </div>
+      <div class="lang-option" onclick="changeLang('en', 'EN')">
+        <img src="https://flagcdn.com/w20/gb.png" alt="EN"> English
+      </div>
+      <div class="lang-option" onclick="changeLang('ar', 'AR')">
+        <img src="https://flagcdn.com/w20/tn.png" alt="AR"> العربية
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleLangMenu() {
+      document.getElementById('langDropdown').classList.toggle('active');
+    }
+
+    // Close dropdown when clicking outside
+    document.addEventListener('click', function(event) {
+      var container = document.querySelector('.lang-switcher-container');
+      if (!container.contains(event.target)) {
+        document.getElementById('langDropdown').classList.remove('active');
+      }
+    });
+
+    function changeLang(langCode, label) {
+      document.getElementById('current-lang').innerText = label;
+      document.getElementById('langDropdown').classList.remove('active');
+
+      // The most robust way to trigger Google Translate is setting the cookie
+      if (langCode === 'fr') {
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+        document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=" + location.hostname;
+      } else {
+        document.cookie = "googtrans=/fr/" + langCode + "; path=/;";
+        document.cookie = "googtrans=/fr/" + langCode + "; path=/; domain=" + location.hostname;
+      }
+      
+      // Reload the page to apply the translation natively
+      window.location.reload();
+    }
+  </script>
+</body>
+</html>

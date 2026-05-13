@@ -1,0 +1,122 @@
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  airflow-webserver:
+    build: .
+    # Automatically upgrade the DB, Create Admin User, then start Webserver
+    command: >
+      bash -c "socat TCP-LISTEN:1433,fork,reuseaddr,bind=127.0.0.1 TCP:host.docker.internal:1433 &
+      for d in /opt/airflow /opt/airflow/talend_jobs /opt/airflow/talend_jobs/*; do
+        if [ -d \"$$d\" ]; then mkdir -p \"$$d/C:\" && ln -sfn /data/C_DRIVE/* \"$$d/C:/\"; fi
+      done &&
+      airflow db upgrade &&
+      (airflow users create --username admin --firstname admin --lastname admin --role Admin --email admin@example.com --password admin || true) &&
+      (airflow users create --username guest --firstname guest --lastname guest --role Viewer --email guest@example.com --password guest || true) &&
+      exec airflow webserver"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=admin
+      # Official constraints to prevent Airflow 3.x
+      - AIRFLOW__CORE__FERNET_KEY=E36d2LtzAkdbbIhZIPXbge0U4w70SfIE0kEKaknoLFI=
+      - AIRFLOW_CONSTRAINTS_LOCATION=https://raw.githubusercontent.com/apache/airflow/constraints-2.10.4/constraints-3.12.txt
+      - _PIP_ADDITIONAL_REQUIREMENTS=apache-airflow-providers-microsoft-mssql==4.0.0 pymssql
+    ports:
+      - "8081:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./talend_jobs:/opt/airflow/talend_jobs
+      - "c:/4_ERP_BI:/data/C_DRIVE/4_ERP_BI"
+      - "c:/Users/khale/Downloads:/data/C_DRIVE/Users/khale/Downloads"
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "GEORGE:host-gateway"
+
+  airflow-scheduler:
+    build: .
+    command: >
+      bash -c "socat TCP-LISTEN:1433,fork,reuseaddr,bind=127.0.0.1 TCP:host.docker.internal:1433 &
+      for d in /opt/airflow /opt/airflow/talend_jobs /opt/airflow/talend_jobs/*; do
+        if [ -d \"$$d\" ]; then mkdir -p \"$$d/C:\" && ln -sfn /data/C_DRIVE/* \"$$d/C:/\"; fi
+      done &&
+      airflow db upgrade && exec airflow scheduler"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres/airflow
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__FERNET_KEY=E36d2LtzAkdbbIhZIPXbge0U4w70SfIE0kEKaknoLFI=
+      - AIRFLOW_CONSTRAINTS_LOCATION=https://raw.githubusercontent.com/apache/airflow/constraints-2.10.4/constraints-3.12.txt
+      - _PIP_ADDITIONAL_REQUIREMENTS=apache-airflow-providers-microsoft-mssql==4.0.0 pymssql
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ./talend_jobs:/opt/airflow/talend_jobs
+      - "c:/4_ERP_BI:/data/C_DRIVE/4_ERP_BI"
+      - "c:/Users/khale/Downloads:/data/C_DRIVE/Users/khale/Downloads"
+    restart: always
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "GEORGE:host-gateway"
+
+  ml-api:
+    build: .
+    command: >
+      bash -c "socat TCP-LISTEN:1433,fork,reuseaddr,bind=127.0.0.1 TCP:host.docker.internal:1433 &
+      exec uvicorn scripts.ml_api:app --host 0.0.0.0 --port 8000"
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+    ports:
+      - "8005:8000"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./scripts:/opt/airflow/scripts
+      - ./notebooks:/opt/airflow/notebooks
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "GEORGE:host-gateway"
+    restart: always
+
+  n8n:
+    image: n8nio/n8n:latest
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_HOST=localhost
+      - N8N_PORT=5678
+      - N8N_PROTOCOL=http
+      - N8N_COMMUNITY_PACKAGES_ENABLED=true
+      - NODE_FUNCTION_ALLOW_EXTERNAL=*
+      - NODE_TLS_REJECT_UNAUTHORIZED=0
+    volumes:
+      - n8n_data:/home/node/.n8n
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+      - "GEORGE:host-gateway"
+    restart: always
+
+volumes:
+  postgres_data:
+  n8n_data:

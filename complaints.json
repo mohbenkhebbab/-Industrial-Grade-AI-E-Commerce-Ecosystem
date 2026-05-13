@@ -1,0 +1,42 @@
+[
+    {
+        "ticket": "RCL-20260512205011",
+        "client_name": "moh",
+        "artisan_name": "Non spécifié",
+        "artisan_specialty": "",
+        "message": "la commande narrive pas",
+        "ai_reply": "Merci pour votre réclamation concernant Non spécifié (). Votre dossier #RCL-20260512205011 a été créé et transmis à notre équipe CMO. Nous vous contacterons dans les plus brefs délais pour résoudre cette situation.",
+        "created_at": "2026-05-12 20:50:11",
+        "status": "Ouvert"
+    },
+    {
+        "ticket": "RCL-20260512205117",
+        "client_name": "moh",
+        "artisan_name": "Maâlem Hassen Trabelsi — Poterie & Céramique (Nabeul)",
+        "artisan_specialty": "",
+        "message": "la commande n'arrive pas",
+        "ai_reply": "Merci pour votre réclamation concernant Maâlem Hassen Trabelsi — Poterie & Céramique (Nabeul) (). Votre dossier #RCL-20260512205117 a été créé et transmis à notre équipe CMO. Nous vous contacterons dans les plus brefs délais pour résoudre cette situation.",
+        "created_at": "2026-05-12 20:51:17",
+        "status": "Ouvert"
+    },
+    {
+        "ticket": "RCL-20260512205544",
+        "client_name": "ghoufrane ",
+        "artisan_name": "Maâlem Noureddine Ayadi — Marqueterie & Bois (Sidi Bou Saïd)",
+        "artisan_specialty": "",
+        "message": "la commande narive pas",
+        "ai_reply": "Merci pour votre réclamation concernant Maâlem Noureddine Ayadi — Marqueterie & Bois (Sidi Bou Saïd) (). Votre dossier #RCL-20260512205544 a été créé et transmis à notre équipe CMO. Nous vous contacterons dans les plus brefs délais pour résoudre cette situation.",
+        "created_at": "2026-05-12 20:55:44",
+        "status": "Ouvert"
+    },
+    {
+        "ticket": "RCL-20260512210712",
+        "client_name": "cyrine ",
+        "artisan_name": "Maâlem Fethi Jebali — Dinanderie (Tunis Médina)",
+        "artisan_specialty": "Artisanat",
+        "message": "jai un problemme de livreson",
+        "ai_reply": "Merci pour votre réclamation concernant Maâlem Fethi Jebali — Dinanderie (Tunis Médina) (Artisanat). Votre dossier #RCL-20260512210712 a été créé et transmis à notre équipe CMO. Nous vous contacterons dans les plus brefs délais pour résoudre cette situation.",
+        "created_at": "2026-05-12 21:07:12",
+        "status": "Ouvert"
+    }
+]
